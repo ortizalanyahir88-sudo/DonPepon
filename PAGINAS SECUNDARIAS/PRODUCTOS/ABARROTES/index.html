@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abarrotes - Don Pepón</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="encabezado">
+        <h1>ABARROTES</h1>
+        <h2>Conoce nuestra mercancía a la venta</h2>
+    </header>
+
+    <main>
+        <section class="PRODUCTOS">
+            <div class="Trajeta">
+                <h2>FRIJOLES</h2>
+                <img src="imagenes/FRIJOLES.webp" alt="Frijoles" class="img">
+                <div class="Info">
+                    <p>DE LA SIERRA</p>
+                    <p>FRIJOLES NEGROS</p>
+                    <p>ENLATADOS</p>
+                    <p class="precio">$30</p>
+                    <button data-nombre="FRIJOLES" data-precio="30">COMPRAR</button>
+                </div>
+            </div>
+
+            <div class="Trajeta">
+                <h2>ARROZ</h2>
+                <img src="imagenes/ARROZ.webp" alt="Arroz" class="img">
+                <div class="Info">
+                    <p>VERDE VALLE</p>
+                    <p>ARROZ NORMAL</p>
+                    <p>1 KG</p>
+                    <p class="precio">$20</p>
+                    <button data-nombre="ARROZ" data-precio="20">COMPRAR</button>
+                </div>
+            </div>
+
+            <div class="Trajeta">
+                <h2>LENTEJAS</h2>
+                <img src="imagenes/LENTEJAS.webp" alt="Lentejas" class="img">
+                <div class="Info">
+                    <p>PAISA</p>
+                    <p>LENTEJAS</p>
+                    <p>1 KG</p>
+                    <p class="precio">$25</p>
+                    <button data-nombre="LENTEJAS" data-precio="25">COMPRAR</button>
+                </div>
+            </div>
+
+            <div class="Trajeta">
+                <h2>ATÚN</h2>
+                <img src="imagenes/ATUN.png" alt="Atún" class="img">
+                <div class="Info">
+                    <p>DOLORES</p>
+                    <p>ATÚN DE AGUA</p>
+                    <p>ENLATADO</p>
+                    <p class="precio">$21</p>
+                    <button data-nombre="ATUN" data-precio="21">COMPRAR</button>
+                </div>
+            </div>
+
+            <div class="Trajeta">
+                <h2>SARDINA</h2>
+                <img src="imagenes/SARDINA.png" alt="Sardina" class="img">
+                <div class="Info">
+                    <p>DOLORES</p>
+                    <p>SARDINA</p>
+                    <p>ENLATADA</p>
+                    <p class="precio">$30</p>
+                    <button data-nombre="SARDINA" data-precio="30">COMPRAR</button>
+                </div>
+            </div>
+
+            <div class="Trajeta">
+                <h2>CAFÉ</h2>
+                <img src="imagenes/CAFE.png" alt="Café" class="img">
+                <div class="Info">
+                    <p>PREMIUM</p>
+                    <p>CAFÉ SOLUBLE</p>
+                    <p>350 g</p>
+                    <p class="precio">$20</p>
+                    <button data-nombre="CAFE" data-precio="20">COMPRAR</button>
+                </div>
+            </div>
+        </section>
+
+        <div id="mensaje-confirmacion" class="mensaje-oculto"></div>
+
+        <section class="carrito">
+            <h2>Carrito de compras</h2>
+            <ul id="lista-carrito"></ul>
+            <p class="total-carrito">Total: $<span id="total-precio">0</span></p>
+        </section>
+    </main>
+
+    <div style="text-align:center; margin: 30px;">
+        <a href="../../../index.html" style="background:#ca0f0f; color:white; padding:12px 30px; border-radius:25px; text-decoration:none;">Volver al Inicio</a>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const botones = document.querySelectorAll("button");
+            const listaCarrito = document.getElementById("lista-carrito");
+            const totalPrecio = document.getElementById("total-precio");
+            const mensaje = document.getElementById("mensaje-confirmacion");
+            let total = 0;
+
+            botones.forEach(boton => {
+                boton.addEventListener("click", (e) => {
+                    const nombre = e.target.getAttribute("data-nombre");
+                    const precio = parseFloat(e.target.getAttribute("data-precio"));
+
+                    if (nombre && !isNaN(precio)) {
+                        const item = document.createElement("li");
+                        item.innerHTML = `<span>${nombre}</span><span>$${precio}</span>`;
+                        listaCarrito.appendChild(item);
+
+                        total += precio;
+                        totalPrecio.textContent = total;
+
+                        mensaje.textContent = `El producto "${nombre}" se agregó correctamente`;
+                        mensaje.classList.add("mostrar");
+                        setTimeout(() => mensaje.classList.remove("mostrar"), 2500);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>

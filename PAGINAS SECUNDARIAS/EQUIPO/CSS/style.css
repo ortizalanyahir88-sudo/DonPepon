@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fe9cf6 0%, rgb(172, 45, 184), #8b2dbe 100%);
+    background-attachment: fixed;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    padding-bottom: 80px;
+}
+
+.marquesina-contenedor {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 15px 0;
+    background: rgba(0,0,0,0.15);
+}
+
+.marquesina-titulo {
+    display: inline-block;
+    color: white;
+    font-size: clamp(1.8rem, 6vw, 3.5rem);
+    animation: desplazar 10s linear infinite;
+    padding-left: 100%;
+}
+
+@keyframes desplazar {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+}
+
+.equipo-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    padding: 30px 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.Contenedor1, .Contenedor2, .Contenedor3, 
+.Contenedor4, .Contenedor5 {
+    width: 280px;
+    background: rgb(37, 204, 154);
+    border: 3px solid white;
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+    color: #111;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+    transition: transform 0.3s;
+}
+
+.Contenedor1:hover, .Contenedor2:hover, .Contenedor3:hover,
+.Contenedor4:hover, .Contenedor5:hover {
+    transform: translateY(-8px);
+}
+
+.Contenedor2 { background: linear-gradient(rgba(24, 177, 126), rgb(0, 255, 247)); }
+.Contenedor3 { background: rgba(0, 245, 220, 0.9); }
+.Contenedor4 { background: aquamarine; color: white; }
+.Contenedor5 { background: rgb(17, 205, 183); }
+
+.Contenedor1 img, .Contenedor2 img, .Contenedor3 img,
+.Contenedor4 img, .Contenedor5 img {
+    width: 100%;
+    max-width: 220px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 10px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.Eminem {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.Eminem .Slim-Shady {
+    width: 90%;
+    max-width: 550px;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.BOTON {
+    display: block;
+    width: 220px;
+    height: 50px;
+    margin: 30px auto;
+    border-radius: 25px;
+    border: none;
+    background: #fff;
+    color: #8b2dbe;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: center;
+    line-height: 50px;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+@media (max-width: 600px) {
+    .Contenedor1, .Contenedor2, .Contenedor3, 
+    .Contenedor4, .Contenedor5 {
+        width: 90%;
+        max-width: 320px;
+    }
+}
